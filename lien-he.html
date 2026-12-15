@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liên hệ & Bản đồ — Panda Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --sage: #2d4a3e;
+      --sage-dark: #21382f;
+      --caramel: #c2783b;
+      --border: #e7e2d8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--sage);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible,
+    nav a.active {
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Page Header */
+    .page-hero {
+      padding: 56px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .page-hero p {
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 1.05rem;
+    }
+
+    /* Contact & Map */
+    .contact-section {
+      padding: 56px 0 72px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 18px;
+    }
+
+    .info-item {
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .info-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: var(--radius);
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-form h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: 2px solid var(--sage);
+      border-color: transparent;
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--sage);
+      min-height: 1.2em;
+    }
+
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .map-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .map-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      color: var(--ink);
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 400px;
+      border: 0;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">🐼</span>
+        <span>Panda Coffee</span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a href="san-pham.html">Thực đơn</a>
+        <a href="index.html#reviews">Đánh giá</a>
+        <a href="lien-he.html" class="active">Liên hệ</a>
+      </nav>
+      <a href="lien-he.html" class="btn btn-primary">Đặt bàn ngay</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Liên hệ & Chỉ đường</h1>
+        <p>Ghé thăm Panda Coffee tại Phường Bình Tân hoặc để lại lời nhắn để chúng tôi giữ bàn cho bạn.</p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="info-item">
+              <div class="info-label">Địa chỉ</div>
+              <div class="info-value">245 Tên Lửa, Phường Bình Tân, TP. Hồ Chí Minh</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Giờ mở cửa</div>
+              <div class="info-value">07:00 – 22:30 (Thứ 2 đến Chủ Nhật)</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Hotline đặt bàn & giao hàng</div>
+              <div class="info-value">0901 234 567</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Email</div>
+              <div class="info-value">hello@pandacoffee.vn</div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <h2>Gửi lời nhắn / Đặt bàn</h2>
+            <div class="form-group">
+              <label for="name">Họ và tên</label>
+              <input type="text" id="name" name="name" placeholder="Nhập tên của bạn" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Số điện thoại</label>
+              <input type="tel" id="phone" name="phone" placeholder="Ví dụ: 0901 234 567" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Lời nhắn hoặc yêu cầu đặt bàn</label>
+              <textarea id="message" name="message" rows="4" placeholder="Bạn muốn đặt bàn mấy người, vào lúc mấy giờ?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Gửi thông tin</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="map-wrap">
+          <div class="map-header">
+            <h2>Bản đồ đến Panda Coffee</h2>
+          </div>
+          <iframe
+            class="map-frame"
+            title="Bản đồ Panda Coffee - 245 Tên Lửa, Phường Bình Tân, TP. Hồ Chí Minh"
+            src="https://www.google.com/maps?q=245%20T%C3%AAn%20L%E1%BB%ADa,%20B%C3%ACnh%20T%C3%A2n,%20H%E1%BB%93%20Ch%C3%AD%20Minh&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Panda Coffee. Chậm lại một nhịp, thưởng thức từng giọt đậm đà.
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      statusEl.textContent = `Cảm ơn ${name || 'bạn'}! Panda Coffee đã nhận được thông tin và sẽ liên hệ lại sớm nhất.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>

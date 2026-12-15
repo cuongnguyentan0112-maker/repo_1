@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thực đơn đầy đủ — Panda Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --sage: #2d4a3e;
+      --sage-dark: #21382f;
+      --caramel: #c2783b;
+      --border: #e7e2d8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--sage);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible,
+    nav a.active {
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Page Header */
+    .page-hero {
+      padding: 56px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .page-hero p {
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 1.05rem;
+    }
+
+    /* Menu Sections */
+    .menu-section {
+      padding: 56px 0;
+    }
+
+    .menu-section + .menu-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .category-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      color: var(--sage);
+    }
+
+    .category-sub {
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-size: 0.98rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(28, 25, 23, 0.07);
+    }
+
+    .menu-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #eae5dc;
+    }
+
+    .menu-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .menu-card:hover .menu-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .menu-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .menu-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .menu-price {
+      font-weight: 700;
+      color: var(--caramel);
+      white-space: nowrap;
+      font-size: 1rem;
+    }
+
+    .menu-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 960px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        display: none;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">🐼</span>
+        <span>Panda Coffee</span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a href="san-pham.html" class="active">Thực đơn</a>
+        <a href="index.html#reviews">Đánh giá</a>
+        <a href="lien-he.html">Liên hệ</a>
+      </nav>
+      <a href="lien-he.html" class="btn btn-primary">Đặt bàn ngay</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Thực đơn Panda Coffee</h1>
+        <p>Tất cả đồ uống và bánh ngọt đều được chuẩn bị tươi mới mỗi ngày từ hạt Arabica Cầu Đất và nguyên liệu tuyển chọn.</p>
+      </div>
+    </section>
+
+    <section class="menu-section">
+      <div class="container">
+        <h2 class="category-title">Cà phê đặc trưng</h2>
+        <p class="category-sub">Hương vị rang xay thủ công, cân bằng giữa độ đậm đà và hậu vị ngọt thanh.</p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80" alt="Panda Signature Latte" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Panda Signature Latte</h3>
+                <span class="menu-price">55.000đ</span>
+              </div>
+              <p class="menu-desc">Espresso đậm đà hòa quyện cùng sữa tươi thanh trùng và lớp bọt sữa mịn nhẹ vị vani.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80" alt="Cà Phê Muối Biển" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Cà Phê Muối Biển</h3>
+                <span class="menu-price">49.000đ</span>
+              </div>
+              <p class="menu-desc">Cà phê phin truyền thống kết hợp kem muối béo mặn hài hòa, hậu vị ngọt thanh.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80" alt="Cold Brew Cam Sả" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Cold Brew Cam Sả</h3>
+                <span class="menu-price">54.000đ</span>
+              </div>
+              <p class="menu-desc">Cà phê ủ lạnh 18 giờ kết hợp nước ép cam vàng và hương sả tươi mát lạnh.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80" alt="Caramel Macchiato" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Caramel Macchiato</h3>
+                <span class="menu-price">56.000đ</span>
+              </div>
+              <p class="menu-desc">Sốt caramel tự nấu phủ trên lớp sữa nóng và espresso, thơm ngậy khó cưỡng.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Americano Đá" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Americano Đá</h3>
+                <span class="menu-price">42.000đ</span>
+              </div>
+              <p class="menu-desc">Hai shot espresso chiết xuất chuẩn mực pha cùng nước tinh khiết, giữ trọn hương thơm nguyên bản.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Cappuccino Nóng" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Cappuccino Nóng</h3>
+                <span class="menu-price">52.000đ</span>
+              </div>
+              <p class="menu-desc">Cân bằng hoàn hảo giữa espresso, sữa nóng và lớp bọt sữa dày mịn rắc nhẹ bột cacao.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section">
+      <div class="container">
+        <h2 class="category-title">Trà & Matcha</h2>
+        <p class="category-sub">Thanh mát, nhẹ nhàng, thích hợp cho những buổi chiều thư giãn.</p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80" alt="Matcha Trúc Xanh" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Matcha Trúc Xanh</h3>
+                <span class="menu-price">58.000đ</span>
+              </div>
+              <p class="menu-desc">Bột matcha Uji Nhật Bản đánh tay cùng sữa yến mạch, thơm dịu và ít ngọt.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80" alt="Trà Đào Cam Sả" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Trà Đào Cam Sả</h3>
+                <span class="menu-price">48.000đ</span>
+              </div>
+              <p class="menu-desc">Trà đen ủ chuẩn vị cùng đào ngâm giòn ngọt và lát cam tươi giải nhiệt.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80" alt="Trà Ô Long Vải" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Trà Ô Long Vải</h3>
+                <span class="menu-price">50.000đ</span>
+              </div>
+              <p class="menu-desc">Trà ô long nướng thơm dịu kết hợp vải thiều mọng nước, hậu vị thanh tao.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section">
+      <div class="container">
+        <h2 class="category-title">Bánh ngọt ăn kèm</h2>
+        <p class="category-sub">Nướng mới mỗi sáng để dùng kèm cà phê hoặc trà.</p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Croissant Bơ Pháp" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Croissant Bơ Pháp</h3>
+                <span class="menu-price">38.000đ</span>
+              </div>
+              <p class="menu-desc">Vỏ bánh ngàn lớp giòn rụm, thơm lừng mùi bơ lạt tự nhiên.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80" alt="Tiramisu Cà Phê" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Tiramisu Cà Phê</h3>
+                <span class="menu-price">55.000đ</span>
+              </div>
+              <p class="menu-desc">Bánh lạnh mềm mịn thấm đẫm espresso và kem mascarpone béo nhẹ.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80" alt="Cheesecake Chanh Dây" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Cheesecake Chanh Dây</h3>
+                <span class="menu-price">52.000đ</span>
+              </div>
+              <p class="menu-desc">Lớp kem phô mai mịn mượt cân bằng cùng sốt chanh dây chua ngọt dịu nhẹ.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Panda Coffee. Chậm lại một nhịp, thưởng thức từng giọt đậm đà.
+    </div>
+  </footer>
+</body>
+</html>
