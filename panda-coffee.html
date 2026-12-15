@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panda Coffee — Chậm lại một nhịp, thưởng thức từng giọt đậm đà</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --sage: #2d4a3e;
+      --sage-dark: #21382f;
+      --caramel: #c2783b;
+      --border: #e7e2d8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--sage);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--sage);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--sage);
+      border: 1.5px solid var(--sage);
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus-visible {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e9ece8;
+      color: var(--sage);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .hero-slogan {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.4;
+      box-shadow: 0 24px 48px rgba(28, 25, 23, 0.1);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Section shared */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      max-width: 600px;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Menu 2x3 Grid */
+    #menu {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .menu-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(28, 25, 23, 0.07);
+    }
+
+    .menu-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #eae5dc;
+    }
+
+    .menu-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .menu-card:hover .menu-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .menu-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .menu-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .menu-price {
+      font-weight: 700;
+      color: var(--caramel);
+      white-space: nowrap;
+      font-size: 1rem;
+    }
+
+    .menu-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .stars {
+      color: var(--caramel);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .review-text {
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .reviewer-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .reviewer-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    #contact {
+      background: var(--sage);
+      color: #f7f5f0;
+    }
+
+    #contact .section-head p {
+      color: #d6dfd9;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 42px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 22px;
+    }
+
+    .info-item {
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .info-label {
+      font-size: 0.82rem;
+      color: #cbd7cf;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .contact-form {
+      background: var(--surface);
+      color: var(--ink);
+      padding: 28px;
+      border-radius: var(--radius);
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: 2px solid var(--sage);
+      border-color: transparent;
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--sage);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        display: none;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 40px 0 56px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">🐼</span>
+        <span>Panda Coffee</span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#menu">Thực đơn</a>
+        <a href="#reviews">Đánh giá</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Đặt bàn ngay</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">Khai trương tại Quận 1, TP.HCM</span>
+          <h1>Panda Coffee</h1>
+          <p class="hero-slogan">
+            “Chậm lại một nhịp, thưởng thức từng giọt đậm đà.” — Không gian xanh mát, cà phê rang xay thủ công mỗi ngày dành cho những buổi trò chuyện và làm việc thư thái.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Khám phá 6 món nổi bật</a>
+            <a href="#contact" class="btn btn-outline">Xem địa chỉ quán</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80"
+            alt="Ly latte nghệ thuật tại Panda Coffee"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <h2>Thực đơn nổi bật</h2>
+          <p>6 món đồ uống được yêu thích nhất tại Panda Coffee, pha chế từ hạt Arabica Cầu Đất và nguyên liệu tươi mới mỗi sáng.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80"
+                alt="Panda Signature Latte"
+              />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Panda Signature Latte</h3>
+                <span class="menu-price">55.000đ</span>
+              </div>
+              <p class="menu-desc">Espresso đậm đà hòa quyện cùng sữa tươi thanh trùng và lớp bọt sữa mịn nhẹ vị vani.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80"
+                alt="Cà Phê Muối Biển"
+              />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Cà Phê Muối Biển</h3>
+                <span class="menu-price">49.000đ</span>
+              </div>
+              <p class="menu-desc">Cà phê phin truyền thống kết hợp kem muối béo mặn hài hòa, hậu vị ngọt thanh.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80"
+                alt="Matcha Trúc Xanh"
+              />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Matcha Trúc Xanh</h3>
+                <span class="menu-price">58.000đ</span>
+              </div>
+              <p class="menu-desc">Bột matcha Uji Nhật Bản đánh tay cùng sữa yến mạch, thơm dịu và ít ngọt.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80"
+                alt="Cold Brew Cam Sả"
+              />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Cold Brew Cam Sả</h3>
+                <span class="menu-price">54.000đ</span>
+              </div>
+              <p class="menu-desc">Cà phê ủ lạnh 18 giờ kết hợp nước ép cam vàng và hương sả tươi mát lạnh.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80"
+                alt="Caramel Macchiato"
+              />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Caramel Macchiato</h3>
+                <span class="menu-price">56.000đ</span>
+              </div>
+              <p class="menu-desc">Sốt caramel tự nấu phủ trên lớp sữa nóng và espresso, thơm ngậy khó cưỡng.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80"
+                alt="Trà Đào Cam Sả"
+              />
+            </div>
+            <div class="menu-body">
+              <div class="menu-top">
+                <h3 class="menu-title">Trà Đào Cam Sả</h3>
+                <span class="menu-price">48.000đ</span>
+              </div>
+              <p class="menu-desc">Trà đen ủ chuẩn vị cùng đào ngâm giòn ngọt và lát cam tươi giải nhiệt.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>Khách hàng nói gì về Panda Coffee</h2>
+          <p>Những cảm nhận chân thực từ những vị khách đầu tiên ghé thăm quán.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 trên 5 sao">★★★★★</div>
+              <p class="review-text">
+                “Mình cực kỳ thích món Cà Phê Muối Biển ở đây. Kem muối béo nhưng không hề ngấy, cà phê thơm rõ vị. Không gian nhiều cây xanh, ngồi làm việc cả buổi rất dễ chịu.”
+              </p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar" aria-hidden="true">MA</div>
+              <div>
+                <div class="reviewer-name">Minh Anh</div>
+                <div class="reviewer-meta">Thiết kế đồ họa</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 trên 5 sao">★★★★★</div>
+              <p class="review-text">
+                “Quán mới mở nhưng phục vụ rất chu đáo. Cold Brew Cam Sả uống cực kỳ tỉnh táo mà vẫn thanh mát. Nhạc nhẹ nhàng, wifi mạnh, chắc chắn sẽ quay lại nhiều lần.”
+              </p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar" aria-hidden="true">QH</div>
+              <div>
+                <div class="reviewer-name">Quốc Huy</div>
+                <div class="reviewer-meta">Kỹ sư phần mềm</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars" aria-label="5 trên 5 sao">★★★★★</div>
+              <p class="review-text">
+                “Góc nào trong quán chụp ảnh cũng đẹp, tông màu ấm áp. Bạn mình gọi Matcha Trúc Xanh còn mình uống Panda Signature Latte, cả hai ly đều rất vừa miệng.”
+              </p>
+            </div>
+            <div class="reviewer">
+              <div class="avatar" aria-hidden="true">TL</div>
+              <div>
+                <div class="reviewer-name">Thảo Linh</div>
+                <div class="reviewer-meta">Nhân viên truyền thông</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ghé thăm hoặc liên hệ Panda Coffee</h2>
+          <p>Chúng tôi luôn sẵn sàng đón tiếp bạn mỗi ngày với những tách cà phê mới rang.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="info-item">
+              <div class="info-label">Địa chỉ</div>
+              <div class="info-value">128 Lê Lợi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Giờ mở cửa</div>
+              <div class="info-value">07:00 – 22:30 (Thứ 2 đến Chủ Nhật)</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Hotline đặt bàn & giao hàng</div>
+              <div class="info-value">0901 234 567</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Email</div>
+              <div class="info-value">hello@pandacoffee.vn</div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="name">Họ và tên</label>
+              <input type="text" id="name" name="name" placeholder="Nhập tên của bạn" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Số điện thoại</label>
+              <input type="tel" id="phone" name="phone" placeholder="Ví dụ: 0901 234 567" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Lời nhắn hoặc yêu cầu đặt bàn</label>
+              <textarea id="message" name="message" rows="3" placeholder="Bạn muốn đặt bàn mấy người, vào lúc mấy giờ?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Gửi thông tin</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Panda Coffee. Chậm lại một nhịp, thưởng thức từng giọt đậm đà.
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('formStatus');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      statusEl.textContent = `Cảm ơn ${name || 'bạn'}! Panda Coffee đã nhận được thông tin và sẽ liên hệ lại sớm nhất.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
