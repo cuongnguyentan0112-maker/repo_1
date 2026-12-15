@@ -757,15 +757,32 @@
   </footer>
 
   <script>
-    const form = document.getElementById('contactForm');
-    const statusEl = document.getElementById('formStatus');
+  const scriptURL = 'https://pandacoffee.vercel.app/';
+  const form = document.querySelector('form'); // Ch?n th? form liên h? c?a b?n
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      statusEl.textContent = `Cáº£m Æ¡n ${name || 'báº¡n'}! Panda Coffee Ä‘Ã£ nháº­n Ä‘Æ°á»£c thÃ´ng tin vÃ  sáº½ liÃªn há»‡ láº¡i sá»›m nháº¥t.`;
-      form.reset();
-    });
-  </script>
+  form.addEventListener('submit', e => {
+    e.preventDefault(); // Ngan trang web b? t?i l?i
+    
+    // Ð?i ch? trên nút b?m d? khách bi?t dang g?i
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerText;
+    submitBtn.innerText = 'Ðang g?i...';
+    submitBtn.disabled = true;
+
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        alert('C?m on b?n! Panda Coffee dã nh?n du?c thông tin và s? liên h? l?i s?m nh?t.');
+        form.reset(); // Xóa tr?ng các ô v?a nh?p
+        submitBtn.innerText = originalText;
+        submitBtn.disabled = false;
+      })
+      .catch(error => {
+        alert('Có l?i x?y ra, vui lòng th? l?i sau!');
+        submitBtn.innerText = originalText;
+        submitBtn.disabled = false;
+      });
+  });
+</script>
+
 </body>
 </html>
